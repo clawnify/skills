@@ -1,6 +1,6 @@
 ---
 name: build-a-clawnify-website
-description: "Build and ship a Clawnify website (Astro on Cloudflare Workers): the built-in form system (never hand-roll a form), images and assets, and the deploy flow (live, or a draft when the chat has one open). Use when creating or editing a Clawnify website, or when a site needs a contact/waitlist/signup form."
+description: "Build and ship a Clawnify website (Astro on Cloudflare Workers) with built-in forms, images and assets. Use when creating or editing a website, adding a contact/waitlist/signup form, deploying local edits, or publishing an existing website draft."
 ---
 
 # Build a Clawnify website
@@ -148,20 +148,28 @@ Put them in `public/` and reference them with an absolute path (`/img/hero.jpg`)
 They're served as static files. Pull in real assets at real resolution rather
 than linking someone else's CDN from your markup.
 
-## Deploying: live, unless the chat has a draft open
+## Deploy local edits or publish the current draft
 
 ```bash
-npx clawnify@latest deploy   # → the LIVE site
+npx clawnify@latest deploy --org <org>           # upload local edits from the website folder
+npx clawnify@latest deploy --draft --org <org>   # build a private preview for review
+npx clawnify@latest website publish --org <org>  # take the current hosted draft live
 ```
 
-A deploy (or a push to the workspace repo) goes live. The exception: when the
-site has unpublished changes made from the dashboard chat, the deploy joins
-them on the DRAFT site, visible only to your org, and **Publish to live** in the
-dashboard ships both. The CLI says which happened; pass it on to the user.
+When asked to ship local edits, use `deploy` directly. A signed-in deploy or a
+push to the workspace repo normally goes live. If the site already has
+unpublished changes, both sets of edits land in the draft. The CLI reports the
+result. For a review before going live, use `deploy --draft` even on a first
+deploy. It creates or updates the workspace’s shared website draft. Visitors to
+an existing site keep seeing the published version. A signed-out deploy also
+creates a private draft.
+
+When asked to publish a draft already reviewed on Clawnify, use `website publish`.
+It publishes the whole current draft, waits for the live result and prints the URL.
+The dashboard's **Publish to live** button performs the same action.
 
 ## Pinning the org
 
-Every command resolves which organization it targets, folder-first. In a linked
-folder you get it for free; otherwise pass `--org`. If you work across several
-organizations, pass `--org` explicitly on anything that writes — the global
-active org is shared machine-wide and another session can change it under you.
+A linked website or workspace identifies its organization. When working across
+organizations, pass `--org <slug-or-id>` explicitly. From an unlinked folder
+with several organizations, `website publish` asks you to name one.

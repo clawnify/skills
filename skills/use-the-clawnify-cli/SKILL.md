@@ -103,7 +103,9 @@ clawnify deploy                      # deploy the current directory
 clawnify deploy path/to/app
 clawnify deploy --from owner/repo    # deploy straight from GitHub
 clawnify deploy --from owner/repo --path apps/web   # monorepo subdir
+clawnify deploy --draft              # website only: create or update the private preview
 clawnify deploy --dry-run            # list files that would upload
+clawnify website publish --org <org> # take the current website draft live
 ```
 
 First deploy creates the app and links the directory (writes a local
