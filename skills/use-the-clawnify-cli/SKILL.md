@@ -257,6 +257,12 @@ the signed-in person can). Use it to read what the commands don't show. For a
 change, use the dedicated command; if none exists, show the person the exact
 request (`-X POST|PUT|DELETE -d '{…}'`) and get their OK before sending it.
 
+It refuses the routes whose command does the job, and names that command:
+listing apps (`clawnify ls --json --org <slug>`), deploying (`clawnify deploy`, which catches an app the org
+already has), deleting one (`clawnify rm`) and publishing the website
+(`clawnify website publish`). Calling an app's own API through
+`/v1/apps/<id>/proxy/<path>` is still allowed.
+
 ## Tips
 
 - `npx clawnify@latest <command>` always runs the newest release.
