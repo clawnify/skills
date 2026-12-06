@@ -142,6 +142,24 @@ notify an email address, or fan out to an agent or a flow — which is how a
 signup becomes a CRM record or a WhatsApp message without you writing a backend.
 Set the notification address in the dashboard, not in the site.
 
+## Verify the Markdown for public pages
+
+Check which routes the site already serves. Managed tree sites provide a site
+index at `/llms.txt` and Markdown for non-root tree pages. On a bare CLI site,
+add the index and the page routes you need. For custom Astro or CMS routes,
+reuse the site's converter when available. At the root, check the index as
+a guide to the site.
+
+On the preview, compare a real non-root page with its `/llms.txt` response.
+For a catalog, check both the listing and one item. Match the heading, link
+destinations, video URLs and numbered steps to the HTML. For an inline
+pricing table, check the visible plans and signup links. Include the frame
+address only if the page offers it as a link. An unknown item should return 404.
+
+For gated content, keep access to the draft while removing any reader cookies
+and share keys for the site. Confirm a public page still loads and the Markdown
+withholds the restricted content. Repeat the checks on the live site after publishing.
+
 ## Images and assets
 
 Put them in `public/` and reference them with an absolute path (`/img/hero.jpg`).
