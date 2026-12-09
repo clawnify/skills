@@ -26,9 +26,9 @@ about 30 seconds, no account needed. Confirm with the user before choosing.
   `@clawnify/db` (Drizzle) + `@clawnify/app` (entry, routing,
   identity) + Tailwind v4. Nothing else.
 - **Schema lives in `schema.ts` alone** — the Drizzle DSL your queries
-  compile against. The DDL is generated from it (`pnpm db:generate` →
-  `.clawnify/drizzle/*.sql`); never hand-write a `schema.sql` in a
-  scaffolded app.
+  compile against. Each change's migration is generated from it
+  (`pnpm db:generate` → `drizzle/*.sql`) and committed with it; never
+  hand-write SQL in `drizzle/` or a `schema.sql` in a scaffolded app.
 - **Queries through `getDB`** — `import { getDB, eq } from
   "@clawnify/db"`. JSON columns auto-serialize.
 - **API routes are `OpenAPIHono` + `createRoute`** — Zod-validated
@@ -88,9 +88,11 @@ my-app/
 `schema.ts` (Drizzle DSL) defines the tables. Do **not** hand-write a
 `schema.sql` in a scaffolded app, and there is no toolchain config to
 maintain: the drizzle config is a managed artifact the CLI materializes
-into `.clawnify/` (from `clawnify.json` + the schema path), and the DDL
-is generated from `schema.ts` into `.clawnify/drizzle/*.sql` — which is
-what `clawnify dev` applies locally and the deploy applies to your D1.
+into `.clawnify/` (from `clawnify.json` + the schema path). Each change
+to `schema.ts` gets its migration in `drizzle/` at the app root, written
+by drizzle-kit together with its history (`drizzle/meta/`). The folder
+is committed with the app; `clawnify dev` applies it locally and the
+build applies it to your D1.
 
 The scaffold's starter table (blank template):
 
@@ -137,13 +139,13 @@ Rules:
 
 ## Generating the DDL — automatic, or `clawnify db generate`
 
-`clawnify dev` and `clawnify deploy` (local-directory deploys) generate
-the migration SQL themselves — editing `schema.ts` and running dev or
-deploy is the whole workflow. To refresh the SQL explicitly without
-either, run `npx clawnify@latest db generate` (the scaffold's
-`pnpm db:generate` is an alias for it). Always invoke the CLI as
-`npx clawnify@latest` — never a global or pinned install. Deploy refuses a database-enabled app with no DDL,
-so a broken generate fails loudly, not silently.
+After changing `schema.ts`, run `npx clawnify@latest db generate` (the
+scaffold's `pnpm db:generate` is an alias for it) and commit the new
+file in `drizzle/` with `schema.ts`. `clawnify dev` and `clawnify deploy`
+run it too, but a `git push` does not, and the build refuses a
+`schema.ts` change that has no migration in `drizzle/`: nothing goes
+live and the database stays as it was. Always invoke the CLI as
+`npx clawnify@latest` — never a global or pinned install.
 
 One artifact to leave alone: after a successful signed-in deploy the CLI
 syncs a read-only `schema.sql` snapshot of the DEPLOYED schema into the
@@ -155,8 +157,10 @@ Rules:
   automatically. Destructive changes (dropping or retyping a column) are
   not applied automatically — do those deliberately, and never drop a
   table with user data unless explicitly asked.
-- Never edit the generated `.clawnify/drizzle/*.sql` by hand — change
-  `schema.ts` and regenerate.
+- Never write or edit files in `drizzle/` by hand — change `schema.ts`
+  and run `db generate`. For SQL of your own (copying or repairing data),
+  run `npx clawnify@latest db generate --custom --name <what>` and write
+  it into the file that creates, so drizzle's history records it.
 - A hand-written `schema.sql` at the app root is accepted **only** for
   apps that don't use Drizzle at all (e.g. some template repos). A
   scaffolded app never needs one.
@@ -791,25 +795,32 @@ https://docs.clawnify.com/concepts/service-errors
 The workflow is:
 
 1. Edit `src/server/schema.ts` for the new shape (types + queries).
-2. Run `pnpm db:generate` — emits the migration SQL under
-   `.clawnify/drizzle/`.
-3. Run `npx clawnify@latest dev` locally, then `npx clawnify@latest deploy`.
+2. Run `pnpm db:generate` — writes the migration into `drizzle/` and
+   prints its SQL. Read it: it is exactly what will run on the live data.
+3. Commit `drizzle/` together with `schema.ts`, then push or run
+   `npx clawnify@latest deploy`. The build applies the pending files in
+   `drizzle/` to the app's database.
 
-On deploy your schema changes are applied to the app's database — new
-tables and columns are added automatically.
+A rename, or anything drizzle-kit reads as one, cannot be answered
+without a terminal, so `db generate` stops and prints these steps. Do it
+the same way when you choose to:
 
-Destructive changes (drop column, rename) are not applied automatically;
-do them deliberately, and only when the user explicitly asks. Renames
-are risky on production data — prefer "add new column, backfill, switch
-queries, drop old column" over a single-step rename.
+1. Add the new column (or table) next to the old one; run `db generate`.
+2. `npx clawnify@latest db generate --custom --name copy_<old>_to_<new>`,
+   then write the `UPDATE` (or `INSERT ... SELECT`) that copies the data
+   into the file it creates. Switch the queries to the new column.
+3. Remove the old column from `schema.ts`; run `db generate`.
+
+Dropping a column or table deletes its data: do it only when the user
+explicitly asks.
 
 ## What the agent must NOT do
 
 - Author a `/openapi.json` or `/llms.txt` handler by hand. `createApp()`
   mounts both, generated from your `createRoute` definitions.
-- Hand-write a `schema.sql`, edit anything under `.clawnify/`, or add a
-  root `drizzle.config.ts`. Schema changes happen in `schema.ts`; the
-  CLI generates and applies the SQL.
+- Hand-write a `schema.sql` or a file in `drizzle/`, edit anything under
+  `.clawnify/`, or add a root `drizzle.config.ts`. Schema changes happen
+  in `schema.ts`; `db generate` writes the SQL and the build applies it.
 - Invent an `api.tools[]` array in the manifest. It isn't a valid
   field — the OpenAPI spec is the tool surface.
 - Use `JSON.stringify` on query params. JSON columns auto-serialize

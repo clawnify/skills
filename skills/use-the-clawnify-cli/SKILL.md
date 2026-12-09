@@ -138,7 +138,7 @@ clawnify ls                # list deployed apps in the active org
 clawnify logs <app-id>     # build logs
 clawnify open <slug>       # open the live app in the browser
 clawnify rm <app-id>       # delete an app (permanent: ask the person first)
-clawnify db generate       # refresh .clawnify/drizzle/*.sql from schema.ts
+clawnify db generate       # write the migration for a schema.ts change into drizzle/ (commit both)
 clawnify pull schema --from <app-id-or-slug>   # snapshot the DEPLOYED schema to schema.sql (generated; read-only reference)
 clawnify docs [slug]       # usage README for an app (org index if omitted)
 ```
