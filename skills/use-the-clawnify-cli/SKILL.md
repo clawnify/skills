@@ -175,7 +175,7 @@ clawnify sessions --agent <slug> --json     # stored sessions + token counters (
 clawnify sessions history <key> --json      # one session's transcript — where it veered
 clawnify agents pull [dir] --agent <slug>   # fetch AGENTS.md + skills/ to edit (flows/ come with main only — flows belong to the main agent)
 clawnify agents push [dir]                  # push edits back (additive; next session, no restart)
-clawnify agents wake                        # wake an asleep agent (~2 min); pull/push/skills say when it's needed
+clawnify agents wake                        # wake an asleep agent (~2 min); agents/sessions/flows say when it's needed
 clawnify agents grant-skill <s> --to <a>    # share a main-authored skill (or --all for every agent)
 clawnify agents create <slug> --yes         # new SUB-AGENT (RESTARTS the gateway)
 clawnify env set <KEY> <VALUE>              # org custom env — NON-SECRET only (restarts gateway)
