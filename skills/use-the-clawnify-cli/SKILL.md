@@ -175,6 +175,7 @@ clawnify sessions --agent <slug> --json     # stored sessions + token counters (
 clawnify sessions history <key> --json      # one session's transcript — where it veered
 clawnify agents pull [dir] --agent <slug>   # fetch AGENTS.md + skills/ to edit (flows/ come with main only — flows belong to the main agent)
 clawnify agents push [dir]                  # push edits back (additive; next session, no restart)
+clawnify agents wake                        # wake an asleep agent (~2 min); pull/push/skills say when it's needed
 clawnify agents grant-skill <s> --to <a>    # share a main-authored skill (or --all for every agent)
 clawnify agents create <slug> --yes         # new SUB-AGENT (RESTARTS the gateway)
 clawnify env set <KEY> <VALUE>              # org custom env — NON-SECRET only (restarts gateway)
@@ -196,7 +197,8 @@ report per-node errors; fix and re-save. Prefer these verbs over pushing raw
 your own. Anything that changes a live agent or app (`agents push`,
 `agents create`, `grant-skill`, `env set`, `flows create|edit|publish`,
 `rm`) needs the person's OK first: show them what will change. `agents create`
-and `env set` also restart the gateway. Connecting an integration (OAuth) and
+and `env set` also restart the gateway. `agents wake` needs it too: an awake
+agent runs a server for hours. Connecting an integration (OAuth) and
 handing over a secret or API key are the person's alone: explain the dashboard
 steps; never fake them.
 
