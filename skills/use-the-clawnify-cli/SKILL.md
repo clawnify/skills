@@ -143,15 +143,16 @@ clawnify pull schema --from <app-id-or-slug>   # snapshot the DEPLOYED schema to
 clawnify docs [slug]       # usage README for an app (org index if omitted)
 ```
 
-Screenshot or record a claim workspace you built, from a sentence (ServiceOS and
-above). It films the page the claim link opens, without the claim button. Run it
-signed in, in the app's folder, or name the workspace if your org built it with
-`--claim-link`:
+Screenshot or record a claim workspace you built, or a public demo with your own
+data, from a sentence (ServiceOS and above). For a claim workspace it films the
+page the claim link opens, without the claim button. Run it signed in, in the
+app's folder, or name the workspace if your org built it with `--claim-link`:
 
 ```bash
 clawnify shot "show the stages of the deals pipeline"   # --video for an MP4
 clawnify shot "show the agents" --workspace <id-or-slug>
 clawnify shot --id <id>                                 # pick up a running one
+clawnify shot "show the deals" --demo crm --sql seed.sql --files ./files --name "Acme" --logo logo.png
 ```
 
 It takes minutes and prints that second command first, in case your shell stops
@@ -159,6 +160,12 @@ waiting. Never run `clawnify link` there: the folder's link holds the only copy
 of the claim URL. The app cannot save while it is recorded, so ask for screens
 rather than actions, and look at the file before using it. Attach the file to an
 email: the printed link stops working after 7 days.
+
+`--demo <slug>` needs no workspace and works in any folder. The SQL replaces the
+template's `demo/seed.sql`, so start from that file; it is tried before anything is
+recorded, and a mistake comes back as the database's message. Here actions are saved
+and shown, because each recording has a copy of its own. A file's key is its path
+inside `--files`. Use made-up or agreed data: it will be in the picture.
 
 `pull schema` refuses to clobber local uncommitted changes unless you
 pass `--force`.
