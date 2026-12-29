@@ -10,12 +10,15 @@ site per organization. You write pages; the platform owns hosting, forms and
 the publish flow.
 
 ```bash
-npx clawnify@latest init --type website --name "My Site" website
+clawnify init --type website --name "My Site" website
 cd website && pnpm install && pnpm dev     # http://localhost:4321
 ```
 
-Always invoke the CLI as `npx clawnify@latest <command>` — never a
-global or pinned install; stale CLIs miss deploy guards and fixes.
+Invoke the CLI directly as `clawnify <command>` (never `npx` or package-script
+wrappers that call `npx`, even if a command's output suggests `npx`). If
+`clawnify` is not installed, is outdated (`clawnify --version`), or is missing
+a command or flag, ask the user to install or update it themselves
+(https://docs.clawnify.com/cli/install/).
 
 ```
 website/
@@ -169,9 +172,9 @@ than linking someone else's CDN from your markup.
 ## Deploy local edits or publish the current draft
 
 ```bash
-npx clawnify@latest deploy --org <org>           # upload local edits from the website folder
-npx clawnify@latest deploy --draft --org <org>   # build a private preview for review
-npx clawnify@latest website publish --org <org>  # take the current hosted draft live
+clawnify deploy --org <org>           # upload local edits from the website folder
+clawnify deploy --draft --org <org>   # build a private preview for review
+clawnify website publish --org <org>  # take the current hosted draft live
 ```
 
 When asked to ship local edits, use `deploy` directly. A signed-in deploy or a

@@ -14,22 +14,21 @@ For **authoring app code** (stack, schema, route patterns), use the
 ## TL;DR
 
 ```bash
-npx clawnify@latest templates crm   # a ready-made app for what was asked?
-npx clawnify@latest deploy --from clawnify/OpenCRM   # ...then ship it as is
-npx clawnify@latest init my-app     # or scaffold an app or website
-cd my-app && npm install && npx clawnify@latest dev
-npx clawnify@latest deploy          # signed out: private link + claim link
-npx clawnify@latest login           # only to work in an existing organization
+clawnify templates crm   # a ready-made app for what was asked?
+clawnify deploy --from clawnify/OpenCRM   # ...then ship it as is
+clawnify init my-app     # or scaffold an app or website
+cd my-app && npm install && clawnify dev
+clawnify deploy          # signed out: private link + claim link
+clawnify login           # only to work in an existing organization
 ```
 
-- **Always invoke as `npx clawnify@latest <command>`.** Never install
-  globally or pin a version — the CLI ships guards and self-heals
-  continuously, and a stale copy misses them. Reference blocks below
-  show bare `clawnify <cmd>` for brevity; run them with the full
-  `npx clawnify@latest` form. (Scaffolded apps' package scripts,
-  `npm run dev` and `npm run deploy`, delegate to the CLI too. With pnpm
-  write `pnpm run deploy`: bare `pnpm deploy` is pnpm's own command and
-  never reaches the script.)
+- **Use the installed `clawnify` CLI.** Invoke commands directly as
+  `clawnify <command>` (never run it via `npx` or package-script wrappers that
+  call `npx`, even if a command's output suggests `npx`). If `clawnify` is not
+  installed, is outdated (`clawnify --version`), or is missing a command or
+  flag, ask the person to install or update it themselves
+  (https://docs.clawnify.com/cli/install/) rather than installing or running an
+  unpinned package for them.
 
 - **Auth once, org lazily.** `login` only signs you in; the first
   command that needs an organization asks once and remembers it.
@@ -140,7 +139,7 @@ clawnify open <slug>       # open the live app in the browser
 clawnify rm <app-id>       # delete an app (permanent: ask the person first)
 clawnify db generate       # write the migration for a schema.ts change into drizzle/ (commit both)
 clawnify pull schema --from <app-id-or-slug>   # snapshot the DEPLOYED schema to schema.sql (generated; read-only reference)
-clawnify docs [slug]       # usage README for an app (org index if omitted)
+clawnify docs [query...]               # search Clawnify product docs (docs.clawnify.com); --page <path> reads a page
 ```
 
 Screenshot or record a claim workspace you built, or a public demo with your own
@@ -291,7 +290,9 @@ already has), deleting one (`clawnify rm`) and publishing the website
 
 ## Tips
 
-- `npx clawnify@latest <command>` always runs the newest release.
+- Check `clawnify --version` before deploying if the installed CLI might be
+  old; if it is outdated or missing a command or flag, ask the person to update
+  their installed `clawnify` CLI (https://docs.clawnify.com/cli/install/).
 - Every org-scoped command accepts `--org` — prefer it in scripts over
   relying on the saved active org.
 - If sign-in ever fails mid-flow, just run `clawnify login` again; it

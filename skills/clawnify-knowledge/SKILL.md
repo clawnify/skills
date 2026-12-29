@@ -14,8 +14,8 @@ and scoped to this organization, and your training data is neither.
 
 | The question is about | Use | Notes |
 |---|---|---|
-| How to use Clawnify itself: deploy an app, set up an agent, connections, platform features | docs.clawnify.com | Product docs; `https://docs.clawnify.com/llms.txt` indexes them. Check them before building against the platform. |
-| Which of the org's apps handles something | `clawnify_docs_search` | Searches the org's apps by name and description. |
+| How to use Clawnify itself: deploy an app, set up an agent, connections, platform features | `clawnify_docs_search` (or docs.clawnify.com) | Searches Clawnify's product docs; pass a result's `path` (or `/` for the index) to read a whole page. `https://docs.clawnify.com/llms.txt` also indexes them. |
+| Which of the org's apps handles something | `clawnify_list_apps`, then `clawnify_get_app` (or `clawnify_app_api_read` on `/llms.txt`) | Lists app names, slugs, status, and URLs; `clawnify_get_app` and `/llms.txt` describe what an app does. |
 | The company's own facts: brand, pricing, policy, SOP, legal, FAQ | `company_knowledge_search`, then `company_knowledge_get` | The org's source of truth, a versioned wiki linked with `[[wikilinks]]`. |
 | One specific client, engagement or project | `projects_list`, then `project_search` | Working reference for that project, not org-wide authority. |
 | Something decided or learned before | `memory_recall` | Save durable facts back with `memory_write`, and `memory_pin` the ones that matter most. |

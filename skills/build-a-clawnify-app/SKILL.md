@@ -1,6 +1,6 @@
 ---
 name: build-a-clawnify-app
-description: Author a Clawnify app end-to-end — the canonical Hono + React + Vite + @hono/zod-openapi + @clawnify/db (Drizzle) stack, schema.ts as the single schema source of truth (DDL generated via pnpm db:generate), OpenAPIHono routes (createRoute) that auto-generate an OpenAPI spec, and platform-injected identity via user()/orgId()/caller(). Use when building or modifying an app that deploys to the Clawnify platform.
+description: Author a Clawnify app end-to-end, covering the canonical Hono + React + Vite + @hono/zod-openapi + @clawnify/db (Drizzle) stack, schema.ts as the single schema source of truth (DDL generated via clawnify db generate), OpenAPIHono routes (createRoute) that auto-generate an OpenAPI spec, and platform-injected identity via user()/orgId()/caller(). Use when building or modifying an app that deploys to the Clawnify platform.
 ---
 
 # Build a Clawnify app
@@ -16,7 +16,7 @@ expects.
 
 **Before you build one from scratch:** if the user asked for a common kind
 of app (a CRM, bookings, recruiting, a HubSpot alternative), run
-`npx clawnify@latest templates "<what they asked for>"`. A reviewed
+`clawnify templates "<what they asked for>"`. A reviewed
 open-source app may already do it; its `deploy --from` command ships it in
 about 30 seconds, no account needed. Confirm with the user before choosing.
 
@@ -27,7 +27,7 @@ about 30 seconds, no account needed. Confirm with the user before choosing.
   identity) + Tailwind v4. Nothing else.
 - **Schema lives in `schema.ts` alone** — the Drizzle DSL your queries
   compile against. Each change's migration is generated from it
-  (`pnpm db:generate` → `drizzle/*.sql`) and committed with it; never
+  (`clawnify db generate` → `drizzle/*.sql`) and committed with it; never
   hand-write SQL in `drizzle/` or a `schema.sql` in a scaffolded app.
 - **Queries through `getDB`** — `import { getDB, eq } from
   "@clawnify/db"`. JSON columns auto-serialize.
@@ -139,13 +139,15 @@ Rules:
 
 ## Generating the DDL — automatic, or `clawnify db generate`
 
-After changing `schema.ts`, run `npx clawnify@latest db generate` (the
-scaffold's `pnpm db:generate` is an alias for it) and commit the new
+After changing `schema.ts`, run `clawnify db generate` and commit the new
 file in `drizzle/` with `schema.ts`. `clawnify dev` and `clawnify deploy`
 run it too, but a `git push` does not, and the build refuses a
 `schema.ts` change that has no migration in `drizzle/`: nothing goes
-live and the database stays as it was. Always invoke the CLI as
-`npx clawnify@latest` — never a global or pinned install.
+live and the database stays as it was. Invoke `clawnify` directly rather
+than `npx` or package-script wrappers that call `npx` (even if a command's
+output suggests `npx`); if `clawnify` is not installed or is outdated
+(`clawnify --version`), ask the user to install or update it themselves
+(https://docs.clawnify.com/cli/install/).
 
 One artifact to leave alone: after a successful signed-in deploy the CLI
 syncs a read-only `schema.sql` snapshot of the DEPLOYED schema into the
@@ -159,7 +161,7 @@ Rules:
   table with user data unless explicitly asked.
 - Never write or edit files in `drizzle/` by hand — change `schema.ts`
   and run `db generate`. For SQL of your own (copying or repairing data),
-  run `npx clawnify@latest db generate --custom --name <what>` and write
+  run `clawnify db generate --custom --name <what>` and write
   it into the file that creates, so drizzle's history records it.
 - A hand-written `schema.sql` at the app root is accepted **only** for
   apps that don't use Drizzle at all (e.g. some template repos). A
@@ -445,7 +447,7 @@ already happened at the perimeter. For a task meant for admins, use
 `hasRole(c, "admin")`: it checks the role where the plan has role tiers
 and lets every person through where it does not, so one check works on
 every plan. It fails closed: a caller with no person behind it, or a
-request with no identity at all (local `pnpm dev`), passes no check, so a
+request with no identity at all (local `clawnify dev`), passes no check, so a
 gated endpoint answering 403 there is the gate working. Don't loosen a
 gate to make a test pass. Never gate on `role(c)` by hand.
 
@@ -588,7 +590,7 @@ Rules:
 - **`framework: "react+hono"`** for new apps. Never `preact+hono` or
   `vite-preact` — those are legacy.
 - **`database: true`** if the app uses a DB. `schema.ts` defines the
-  tables; run `pnpm db:generate` after changing it.
+  tables; run `clawnify db generate` after changing it.
 
 ## How the agent reaches your API (no `api.tools[]`)
 
@@ -795,10 +797,10 @@ https://docs.clawnify.com/concepts/service-errors
 The workflow is:
 
 1. Edit `src/server/schema.ts` for the new shape (types + queries).
-2. Run `pnpm db:generate` — writes the migration into `drizzle/` and
-   prints its SQL. Read it: it is exactly what will run on the live data.
+2. Run `clawnify db generate` (writes the migration into `drizzle/` and
+   prints its SQL). Read it: it is exactly what will run on the live data.
 3. Commit `drizzle/` together with `schema.ts`, then push or run
-   `npx clawnify@latest deploy`. The build applies the pending files in
+   `clawnify deploy`. The build applies the pending files in
    `drizzle/` to the app's database.
 
 A rename, or anything drizzle-kit reads as one, cannot be answered
@@ -806,7 +808,7 @@ without a terminal, so `db generate` stops and prints these steps. Do it
 the same way when you choose to:
 
 1. Add the new column (or table) next to the old one; run `db generate`.
-2. `npx clawnify@latest db generate --custom --name copy_<old>_to_<new>`,
+2. `clawnify db generate --custom --name copy_<old>_to_<new>`,
    then write the `UPDATE` (or `INSERT ... SELECT`) that copies the data
    into the file it creates. Switch the queries to the new column.
 3. Remove the old column from `schema.ts`; run `db generate`.
@@ -865,7 +867,7 @@ explicitly asks.
   (from `@clawnify/app`). Never name the backend (`D1Database`,
   `DrizzleD1Database`) or cast `getDB`'s result: the same app code is
   served by more than one database backend.
-- Test locally with `npx clawnify@latest dev` before deploying; deploys go live at
+- Test locally with `clawnify dev` before deploying; deploys go live at
   `https://<slug>.apps.clawnify.com` (the dashboard's preview pane shows
   the draft tier).
 - When unsure about a Drizzle pattern, check the `@clawnify/db`
