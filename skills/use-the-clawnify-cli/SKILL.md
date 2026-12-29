@@ -143,6 +143,23 @@ clawnify pull schema --from <app-id-or-slug>   # snapshot the DEPLOYED schema to
 clawnify docs [slug]       # usage README for an app (org index if omitted)
 ```
 
+Screenshot or record a claim workspace you built, from a sentence (ServiceOS and
+above). It films the page the claim link opens, without the claim button. Run it
+signed in, in the app's folder, or name the workspace if your org built it with
+`--claim-link`:
+
+```bash
+clawnify shot "show the stages of the deals pipeline"   # --video for an MP4
+clawnify shot "show the agents" --workspace <id-or-slug>
+clawnify shot --id <id>                                 # pick up a running one
+```
+
+It takes minutes and prints that second command first, in case your shell stops
+waiting. Never run `clawnify link` there: the folder's link holds the only copy
+of the claim URL. The app cannot save while it is recorded, so ask for screens
+rather than actions, and look at the file before using it. Attach the file to an
+email: the printed link stops working after 7 days.
+
 `pull schema` refuses to clobber local uncommitted changes unless you
 pass `--force`.
 
