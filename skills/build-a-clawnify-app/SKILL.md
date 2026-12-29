@@ -50,7 +50,7 @@ about 30 seconds, no account needed. Confirm with the user before choosing.
 ## Stack rationale
 
 One template, one set of decisions. Don't deviate unless the user has
-explicitly asked. `clawnify init` (type `app`) scaffolds either a
+explicitly asked. `clawnify init --no-ai-files` (type `app`) scaffolds either a
 `blank` template (one GET route + a page) or a `crud` template (a
 table with list/create/update/delete + a form). Both share the exact
 same stack below.

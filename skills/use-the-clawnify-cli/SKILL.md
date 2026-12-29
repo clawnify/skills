@@ -16,7 +16,7 @@ For **authoring app code** (stack, schema, route patterns), use the
 ```bash
 clawnify templates crm   # a ready-made app for what was asked?
 clawnify deploy --from clawnify/OpenCRM   # ...then ship it as is
-clawnify init my-app     # or scaffold an app or website
+clawnify init my-app --no-ai-files  # or scaffold an app or website
 cd my-app && npm install && clawnify dev
 clawnify deploy          # signed out: private link + claim link
 clawnify login           # only to work in an existing organization
@@ -85,15 +85,15 @@ common kind of app from scratch, and confirm the choice with the person.
 ## Create and run locally
 
 ```bash
-clawnify init [dir]                  # interactive: app or website
-clawnify init my-app -y              # non-interactive defaults (blank app)
-clawnify init --type app --template crud --name my-app
-clawnify init --type website --name my-site
+clawnify init [dir] --no-ai-files    # interactive: app or website
+clawnify init my-app -y --no-ai-files
+clawnify init --type app --template crud --name my-app --no-ai-files
+clawnify init --type website --name my-site --no-ai-files
 clawnify dev [dir] [--port 8787]     # local dev server
 ```
 
-`init` also installs AI files (rules + skills + MCP config) for any
-coding agents detected in the project; skip with `--no-ai-files`.
+Pass `--no-ai-files` when running `init` from a coding-agent session so it
+scaffolds the project without editing editor or MCP configuration files.
 
 ## Deploy
 
@@ -151,7 +151,7 @@ app's folder, or name the workspace if your org built it with `--claim-link`:
 clawnify shot "show the stages of the deals pipeline"   # --video for an MP4
 clawnify shot "show the agents" --workspace <id-or-slug>
 clawnify shot --id <id>                                 # pick up a running one
-clawnify shot "show the deals" --demo crm --sql seed.sql --files ./files --name "Acme" --logo logo.png
+clawnify shot "show the deals" --demo crm --sql seed.sql --files ./files --name "Acme" --logo acme-mark.png
 ```
 
 It takes minutes and prints that second command first, in case your shell stops
@@ -253,22 +253,15 @@ clawnify workspace init [dir] [--org <slug-or-id>]
 Scaffolds a monorepo bound to an org; apps scaffolded inside land
 under `apps/` and inherit the org on deploy.
 
-## Wire up coding agents
+## Project skills
 
 ```bash
-clawnify ai-files install   # rules + skills + MCP server in one step
 clawnify skills list        # bundled skills
-clawnify skills add <name>  # install one into detected agents
-clawnify mcp                # stdio MCP bridge (Claude Desktop, etc.)
+clawnify skills add <name>  # install one into detected agents when the person asks
 ```
 
-`ai-files install` detects agent config dirs in the project (Claude
-Code, Cursor, OpenClaw, Codex, Aider) and writes the always-on rules
-block, installs bundled skills, and adds the Clawnify MCP server to
-`.mcp.json`. It changes how those coding agents behave in this project, so
-run it only when the person asks, in their own project, after telling them
-what it will add. Target one agent with `--agent <name>`; undo with
-`clawnify ai-files uninstall`.
+In Claude with the Clawnify plugin, connect the plugin's built-in Clawnify
+connector.
 
 ## The raw escape hatch
 

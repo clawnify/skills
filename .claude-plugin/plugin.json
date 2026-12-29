@@ -1,7 +1,7 @@
 {
   "name": "clawnify",
   "displayName": "Clawnify",
-  "description": "Work on your Clawnify organization from Claude: ground answers in your company knowledge, check and fix your AI agents, and build and deploy apps and websites on the platform.",
+  "description": "Work on your Clawnify organization from Claude: search, write, publish, and archive company knowledge; create, publish, and delete apps; write and delete app records, memories, project documents, and tasks; edit agent instructions; write, publish, and run flows; run opt-in code; and send messages, delete records, or run paid/metered actions in connected services.",
   "author": {
     "name": "Clawnify",
     "url": "https://clawnify.com"

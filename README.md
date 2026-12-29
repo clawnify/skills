@@ -8,10 +8,33 @@ Claude Code.
 
 ## What you get
 
-- **The Clawnify connector** (`https://mcp.clawnify.com/mcp`): search and cite
-  your company knowledge, read a client's project reference, recall and save
-  durable memory, inspect and adjust your agents, and create, update and
-  publish apps and flows.
+- **The Clawnify connector** (`https://mcp.clawnify.com/mcp`):
+  - **Read and search:** look up Clawnify product docs, search and read Company
+    Knowledge, client projects, shared memories, apps, agents, transcripts,
+    flows, tasks, connected integrations, and credit usage.
+  - **Create, edit, and publish:** create and update apps, flows, tasks,
+    project documents, and memories; propose, write, review, and **publish**
+    Company Knowledge documents, apps, and flows (publishing makes apps and
+    flows live and makes knowledge citable across your organization).
+  - **Delete and archive:** permanently **delete** apps (with their database
+    and source), app records, memories, project documents, tasks, and records
+    in connected services; **archive** and restore Company Knowledge documents.
+  - **Send messages, act in connected services, and spend metered usage:**
+    **send** emails or messages, run integration actions and API requests in
+    connected third-party services (including **paid/metered** API calls such
+    as DataForSEO), trigger agent flows and Decision Mode runs (which call
+    connected services and drive a browser on your workspace agent), and spend
+    organization AI credits on Decision Mode runs, builds, flows, and agent
+    tasks.
+  - **Change agent behavior, document visibility, and run code:** rewrite an
+    agent's instructions (`clawnify_set_agent_instructions`), change which
+    company documents are live, verified, or withheld from agents
+    (`company_knowledge_publish`, `company_knowledge_review`,
+    `company_knowledge_archive`), and run code inside your organization when
+    your org has opted in (`clawnify_execute`). Every action is scoped to the
+    signed-in person's workspace role and permissions, and destructive or
+    external tools are marked accordingly so Claude can prompt for confirmation
+    subject to your permission settings.
 - **Skills** that load when the task calls for them:
 
 | Skill | Use it to |

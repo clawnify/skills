@@ -10,7 +10,7 @@ site per organization. You write pages; the platform owns hosting, forms and
 the publish flow.
 
 ```bash
-clawnify init --type website --name "My Site" website
+clawnify init --type website --name "My Site" website --no-ai-files
 cd website && pnpm install && pnpm dev     # http://localhost:4321
 ```
 
